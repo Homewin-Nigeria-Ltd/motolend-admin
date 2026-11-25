@@ -79,6 +79,7 @@ export type LoanProductDetail = {
   productId: string
   name: string
   status: LoanProductStatus
+  requiresStatementCheck: boolean
   overview: LoanProductInfoRow[]
   loanAmountDuration: LoanProductInfoRow[]
   interestFees: LoanProductInfoRow[]

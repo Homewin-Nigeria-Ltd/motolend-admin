@@ -346,6 +346,7 @@ export function mapApiLoanProductDetail(
     productId: resolveProductId(product),
     name: displayValue(details?.header?.name ?? product.name),
     status: normalizeLoanProductStatus(product),
+    requiresStatementCheck: toBoolean(product.requires_statement_check, false),
     overview: [
       infoRow("Description", overview?.description ?? product.description),
       infoChipsRow("Loan Tenures", resolveTenureChips(product)),
