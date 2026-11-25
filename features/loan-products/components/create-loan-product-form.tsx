@@ -75,12 +75,12 @@ export function CreateLoanProductForm({
 
       <Controller
         control={form.control}
-        name="accounts_statement_check"
+        name="requires_statement_check"
         render={({ field }) => (
           <div className="flex items-center justify-between gap-4 rounded-xl border border-border px-4 py-3 sm:col-span-2">
             <div>
               <span className="text-sm font-medium text-foreground">
-                Accounts statement check
+                Statement check
               </span>
               <p className="text-xs text-muted-foreground">
                 Require account statement verification for this product.

@@ -13,7 +13,7 @@ export const createLoanProductSchema = z.object({
   description: z.string().trim().min(1, "Description is required"),
   application_fee: applicationFeeSchema,
   is_active: z.boolean(),
-  accounts_statement_check: z.boolean(),
+  requires_statement_check: z.boolean(),
 })
 
 export type CreateLoanProductFormInput = z.input<typeof createLoanProductSchema>
@@ -24,5 +24,5 @@ export const createLoanProductFormDefaults: CreateLoanProductFormInput = {
   description: "",
   application_fee: 0,
   is_active: true,
-  accounts_statement_check: true,
+  requires_statement_check: true,
 }

@@ -288,8 +288,8 @@ function mapApiLoanProductToFormValues(
     description: toStringValue(product.description),
     application_fee: toNumber(product.application_fee, 0),
     is_active: toBoolean(product.is_active, true),
-    accounts_statement_check: toBoolean(
-      product.accounts_statement_check,
+    requires_statement_check: toBoolean(
+      product.requires_statement_check,
       true,
     ),
   }
