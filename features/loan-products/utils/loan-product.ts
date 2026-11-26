@@ -288,10 +288,6 @@ function mapApiLoanProductToFormValues(
     description: toStringValue(product.description),
     application_fee: toNumber(product.application_fee, 0),
     is_active: toBoolean(product.is_active, true),
-    requires_statement_check: toBoolean(
-      product.requires_statement_check,
-      true,
-    ),
   }
 }
 
@@ -346,7 +342,6 @@ export function mapApiLoanProductDetail(
     productId: resolveProductId(product),
     name: displayValue(details?.header?.name ?? product.name),
     status: normalizeLoanProductStatus(product),
-    requiresStatementCheck: toBoolean(product.requires_statement_check, false),
     overview: [
       infoRow("Description", overview?.description ?? product.description),
       infoChipsRow("Loan Tenures", resolveTenureChips(product)),

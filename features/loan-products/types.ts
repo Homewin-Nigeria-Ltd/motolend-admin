@@ -71,7 +71,6 @@ export type CreateLoanProductInput = {
   description: string
   application_fee: number
   is_active: boolean
-  requires_statement_check: boolean
 }
 
 export type LoanProductDetail = {
@@ -79,7 +78,6 @@ export type LoanProductDetail = {
   productId: string
   name: string
   status: LoanProductStatus
-  requiresStatementCheck: boolean
   overview: LoanProductInfoRow[]
   loanAmountDuration: LoanProductInfoRow[]
   interestFees: LoanProductInfoRow[]
@@ -264,7 +262,6 @@ export type ApiLoanProduct = {
   description?: string | null
   status?: string | null
   is_active?: boolean | null
-  requires_statement_check?: boolean | null
   application_fee?: string | number | null
   min_amount?: string | number | null
   max_amount?: string | number | null

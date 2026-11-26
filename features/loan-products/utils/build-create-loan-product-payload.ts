@@ -9,6 +9,5 @@ export function buildCreateLoanProductPayload(
     description: values.description.trim(),
     application_fee: values.application_fee,
     is_active: values.is_active,
-    requires_statement_check: values.requires_statement_check,
   }
 }

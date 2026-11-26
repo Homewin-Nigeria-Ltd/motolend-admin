@@ -2,6 +2,7 @@ import type { IconName } from "@/components/ui/icons"
 
 export type SettingsItemId =
   | "credit-check"
+  | "statement-check"
   | "role-permissions"
   | "channel"
   | "sms"
@@ -35,6 +36,25 @@ export type UpdateCreditCheckSettingInput = {
   enabled: boolean
 }
 
+export type StatementCheckSetting = {
+  key: string
+  enabled: boolean
+  description: string
+  updated_at: string
+  updated_by: string | null
+}
+
+export type StatementCheckSettingApiResponse = {
+  status?: string
+  success?: boolean
+  message?: string
+  data: StatementCheckSetting
+}
+
+export type UpdateStatementCheckSettingInput = {
+  enabled: boolean
+}
+
 export const SETTINGS_LEFT_COLUMN: SettingsItem[] = [
   {
     id: "credit-check",
@@ -44,6 +64,15 @@ export const SETTINGS_LEFT_COLUMN: SettingsItem[] = [
     icon: "fileText",
     iconPlain: true,
     href: "/settings/credit-check",
+  },
+  {
+    id: "statement-check",
+    title: "Statement Check",
+    description:
+      "Control whether account statement checks run during loan applications.",
+    icon: "fileSpreadsheet",
+    iconPlain: true,
+    href: "/settings/statement-check",
   },
 ]
 

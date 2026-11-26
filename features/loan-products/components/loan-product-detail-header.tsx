@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Icons } from "@/components/ui/icons"
 import {
@@ -96,20 +95,6 @@ export function LoanProductDetailHeader({
                 <SelectItem value="inactive">Inactive</SelectItem>
               </SelectContent>
             </Select>
-          </HeaderField>
-
-          <HeaderField label="Statement check">
-            <Badge
-              variant="secondary"
-              className={cn(
-                "h-auto rounded-full border-0 px-3 py-1 text-xs font-medium",
-                product.requiresStatementCheck
-                  ? "bg-emerald-50 text-emerald-700"
-                  : "bg-muted text-muted-foreground",
-              )}
-            >
-              {product.requiresStatementCheck ? "Required" : "Not required"}
-            </Badge>
           </HeaderField>
         </div>
 
