@@ -3,9 +3,12 @@ import type { IconName } from "@/components/ui/icons"
 export type SettingsItemId =
   | "credit-check"
   | "statement-check"
+  | "mandate-provider"
   | "role-permissions"
   | "channel"
   | "sms"
+
+export type MandateProvider = "paystack" | "monnify"
 
 export type SettingsItem = {
   id: SettingsItemId
@@ -55,6 +58,42 @@ export type UpdateStatementCheckSettingInput = {
   enabled: boolean
 }
 
+export type MandateProviderSetting = {
+  key: string
+  provider: MandateProvider | null
+  description: string
+  updated_at: string
+  updated_by: string | null
+}
+
+export type MandateProviderSettingApiResponse = {
+  status?: string
+  success?: boolean
+  message?: string
+  data: MandateProviderSetting
+}
+
+export type UpdateMandateProviderSettingInput = {
+  provider: MandateProvider
+}
+
+export const MANDATE_PROVIDER_OPTIONS: {
+  value: MandateProvider
+  label: string
+  description: string
+}[] = [
+  {
+    value: "monnify",
+    label: "Monnify",
+    description: "Default. New mandate requests use Monnify when unset.",
+  },
+  {
+    value: "paystack",
+    label: "Paystack",
+    description: "Route new mandate requests through Paystack.",
+  },
+]
+
 export const SETTINGS_LEFT_COLUMN: SettingsItem[] = [
   {
     id: "credit-check",
@@ -73,6 +112,15 @@ export const SETTINGS_LEFT_COLUMN: SettingsItem[] = [
     icon: "fileSpreadsheet",
     iconPlain: true,
     href: "/settings/statement-check",
+  },
+  {
+    id: "mandate-provider",
+    title: "Mandate Provider",
+    description:
+      "Choose which provider handles new mandate requests (Monnify or Paystack).",
+    icon: "revenue",
+    iconPlain: true,
+    href: "/settings/mandate-provider",
   },
 ]
 

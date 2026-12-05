@@ -2,8 +2,10 @@ import { api } from "@/lib/api/client"
 import { settingsEndpoints } from "@/features/settings/api/endpoints"
 import type {
   CreditCheckSettingApiResponse,
+  MandateProviderSettingApiResponse,
   StatementCheckSettingApiResponse,
   UpdateCreditCheckSettingInput,
+  UpdateMandateProviderSettingInput,
   UpdateStatementCheckSettingInput,
 } from "@/features/settings/types"
 
@@ -21,5 +23,12 @@ export const settingsMutations = {
         StatementCheckSettingApiResponse,
         UpdateStatementCheckSettingInput
       >(settingsEndpoints.statementCheck, input),
+  },
+  updateMandateProvider: {
+    mutationFn: (input: UpdateMandateProviderSettingInput) =>
+      api.post<
+        MandateProviderSettingApiResponse,
+        UpdateMandateProviderSettingInput
+      >(settingsEndpoints.mandateProvider, input),
   },
 } as const
